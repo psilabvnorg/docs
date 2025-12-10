@@ -82,3 +82,13 @@ sudo nano /etc/systemd/system/ssh.socket.d/override.conf
 BindIPv6Only=both
 ListenStream=
 ListenStream=2000
+
+
+#### config window
+Remove wrong rule:
+netsh interface portproxy delete v4tov4 listenport=2000 listenaddress=127.0.0.1
+
+Add correct rule:
+netsh interface portproxy add v4tov4 `
+  listenport=2000 listenaddress=127.0.0.1 `
+  connectport=2000 connectaddress=<REAL_WSL_IP>
